@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Bachillerato</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏫 Sistema Escolar de Bachillerato</h1>
+            <p>Gestión de Alumnos</p>
+        </header>
+
+        <main>
+            <!-- Formulario de Registro -->
+            <section class="form-section">
+                <h2>Registrar Nuevo Alumno</h2>
+                <form id="form-alumno">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo:</label>
+                        <input type="text" id="nombre" name="nombre" required 
+                               placeholder="Ej: Ana García López">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grupo">Grupo:</label>
+                        <select id="grupo" name="grupo" required>
+                            <option value="">Selecciona un grupo</option>
+                            <option value="1A">1° A</option>
+                            <option value="1B">1° B</option>
+                            <option value="2A">2° A</option>
+                            <option value="2B">2° B</option>
+                            <option value="3A">3° A</option>
+                            <option value="3B">3° B</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Registrar Alumno</button>
+                </form>
+                <div id="mensaje"></div>
+            </section>
+
+            <!-- Lista de Alumnos -->
+            <section class="lista-section">
+                <h2>📋 Lista de Alumnos Registrados</h2>
+                <div class="filtros">
+                    <label for="filtro-grupo">Filtrar por grupo:</label>
+                    <select id="filtro-grupo">
+                        <option value="">Todos los grupos</option>
+                        <option value="1A">1° A</option>
+                        <option value="1B">1° B</option>
+                        <option value="2A">2° A</option>
+                        <option value="2B">2° B</option>
+                        <option value="3A">3° A</option>
+                        <option value="3B">3° B</option>
+                    </select>
+                    <button id="btn-actualizar" class="btn btn-secondary">🔄 Actualizar Lista</button>
+                </div>
+                
+                <div id="tabla-container">
+                    <table id="tabla-alumnos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Grupo</th>
+                                <th>Fecha de Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla">
+                            <!-- Los alumnos se cargarán aquí -->
+                        </tbody>
+                    </table>
+                    <div id="sin-alumnos" class="mensaje-vacio">
+                        No hay alumnos registrados. ¡Registra el primero!
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Sistema Escolar &copy; 2024 - Bachillerato</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
